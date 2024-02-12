@@ -11,7 +11,7 @@ buildscript {
         compileSdkVersion = 34
         targetSdkVersion = 34
         ndkVersion = "23.1.7779620"
-        // kotlinVersion = "1.8.0"
+        kotlinVersion = "1.8.0"
         kotlin_version = '1.7.20'
     }
     repositories {
@@ -28,3 +28,13 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
+
+tasks.register("startApi", Exec) {
+    workingDir rootProject.projectDir
+    def os = org.gradle.internal.os.OperatingSystem.current()
+    if (os.isWindows()) {
+        commandLine "powershell", "-Command", "Start-Process node -ArgumentList 'service' -WindowStyle Hidden"
+    } else {
+        commandLine "sh", "-c", "nohup node service >/dev/null 2>&1 &"
+    }
+}
